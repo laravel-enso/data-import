@@ -89,7 +89,8 @@ class Chunk
     private function import(Obj $row): void
     {
         try {
-            DB::transaction(fn () => $this->importer->run($row, $this->import));
+            DB::connection($this->import->getConnectionName())
+                ->transaction(fn () => $this->importer->run($row, $this->import));
         } catch (Throwable $throwable) {
             $row = $row->values()->toArray();
             $row[] = Config::get('enso.imports.unknownError');

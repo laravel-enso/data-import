@@ -98,6 +98,8 @@ Point a template configuration entry to a JSON template that defines sheets, col
 - validate uploaded files against the template
 - queue the import when the structure is valid
 
+Each row importer runs inside a transaction on the import model's database connection. Queries performed by the importer must use that same connection to participate in the transaction.
+
 When the import runs through the seeder-oriented flow, the package resolves the acting user from `config('enso.imports.seederUserId')`. Set `DATA_IMPORT_SEEDER_USER_ID` to an Enso user that should own created records, approvals, and audit metadata produced by those imports.
 
 ## API
