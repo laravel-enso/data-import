@@ -45,7 +45,8 @@ class Row
         $custom = $this->chunk->template()->customValidator($this->chunk->sheet);
 
         if ($custom) {
-            $custom->run($this->row, $this->chunk->import);
+            $custom->foundTemplateErrors($this->errors->isNotEmpty())
+                ->run($this->row, $this->chunk->import);
             $this->errors->push(...$custom->errors());
         }
     }

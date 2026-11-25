@@ -132,6 +132,20 @@ When the import runs through the seeder-oriented flow, the package resolves the 
 - `Authenticates`
 - `Authorizes`
 
+### Custom row validation
+
+Set the sheet's `validatorClass` to a class extending `LaravelEnso\DataImport\Services\Validators\Validator`. The package checks the template's column rules first, then calls the custom validator's `run()` method for each row, including rows with template errors.
+
+Use this guard at the start of `run()` when your checks require valid column values:
+
+```php
+if ($this->templateErrors()) {
+    return;
+}
+```
+
+Returning early preserves the template errors in the rejected-row report. Validators that continue can add further messages with `addError()`. The validator's `errors()` and `fails()` methods refer to its own checks.
+
 ### Deferred imports
 
 Pass `startNow: false` to `upload()` or `attach()` when the file should be
