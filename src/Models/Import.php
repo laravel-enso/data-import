@@ -7,6 +7,9 @@ use Illuminate\Bus\Batch;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Bus;
@@ -51,21 +54,25 @@ class Import extends Model implements
 
     protected $template;
 
+    /** @return BelongsTo<File, $this> */
     public function file(): Relation
     {
         return $this->belongsTo(File::class);
     }
 
+    /** @return HasOne<RejectedImport, $this> */
     public function rejected(): Relation
     {
         return $this->hasOne(RejectedImport::class);
     }
 
+    /** @return HasMany<Chunk, $this> */
     public function chunks(): Relation
     {
         return $this->hasMany(Chunk::class, 'import_id');
     }
 
+    /** @return HasMany<RejectedChunk, $this> */
     public function rejectedChunks(): Relation
     {
         return $this->hasMany(RejectedChunk::class, 'import_id');
