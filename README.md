@@ -156,6 +156,14 @@ validated and stored before the import is started explicitly.
 Override `finalizesExternally()` on the import model when the consuming
 application owns finalization after the package finishes processing the rows.
 
+### Synchronous imports
+
+Set the top-level `"sync": true` flag in the JSON template to run the import in the caller's process. It defaults to `false`. A successful `upload()` or `attach()` starts the import immediately unless you pass `startNow: false`. In that case, call `$import->import()` after the file has been validated and attached.
+
+The synchronous importer processes every sheet in template order, calls the configured sheet hooks, and uses the same chunk processing and per-row transactions as the queued importer. It has no queue batch. It writes any rejected-row report and sets the status to `Finalized` before returning. If processing throws, it marks the import failed and rethrows. A finalized import can still contain rejected rows, so check the row counters when the caller needs to distinguish full from partial success.
+
+`finalizesExternally()` applies to queued imports. Returning `true` stops the queue flow after the last sheet, leaving the application responsible for producing the rejected-row report and finalizing the import. The synchronous path finalizes inline and skips the queued finalization job, including its completion notifications.
+
 ## Depends On
 
 Required Enso packages:
