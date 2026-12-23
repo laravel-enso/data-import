@@ -15,8 +15,13 @@ class Sanitize
 {
     public static function header(Row $header): Collection
     {
-        return Collection::wrap($header->getCells())
+        return Collection::wrap(self::rowCells($header))
             ->map(fn (Cell $cell) => self::name($cell->getValue()));
+    }
+
+    public static function rowCells(Row $row): array
+    {
+        return $row->cells ?? $row->getCells();
     }
 
     public static function sheets(Collection $sheets): Collection

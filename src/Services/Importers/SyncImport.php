@@ -80,7 +80,7 @@ class SyncImport
         $rows = [];
 
         while ($iterator->valid() && count($rows) < $this->template->chunkSize($sheet)) {
-            $rows[] = Sanitize::cells($iterator->current()->getCells(), $rowLength);
+            $rows[] = Sanitize::cells(Sanitize::rowCells($iterator->current()), $rowLength);
             $iterator->next();
         }
 

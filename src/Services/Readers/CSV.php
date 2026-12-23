@@ -36,6 +36,13 @@ class CSV extends Reader
 
     private function reader(string $delimiter, string $enclosure): CSVReader
     {
+        if (method_exists(Options::class, '__construct')) {
+            return new CSVReader(new Options(
+                FIELD_DELIMITER: $delimiter,
+                FIELD_ENCLOSURE: $enclosure,
+            ));
+        }
+
         $options = new Options();
         $options->FIELD_DELIMITER = $delimiter;
         $options->FIELD_ENCLOSURE = $enclosure;

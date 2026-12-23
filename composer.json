@@ -38,7 +38,7 @@
         "laravel-enso/track-who": "^3.0",
         "laravel-enso/tables": "^5.1",
         "laravel-enso/select": "^5.0",
-        "openspout/openspout": "^4.0"
+        "openspout/openspout": "^4.0 || ^5.16.1"
     },
     "autoload": {
         "psr-4": {

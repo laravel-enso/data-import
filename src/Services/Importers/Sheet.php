@@ -79,7 +79,7 @@ class Sheet
 
     private function addRow(): void
     {
-        $cells = $this->iterator->current()->getCells();
+        $cells = Sanitize::rowCells($this->iterator->current());
         $row = Sanitize::cells($cells, $this->rowLength);
         $this->chunk->add($row);
 
